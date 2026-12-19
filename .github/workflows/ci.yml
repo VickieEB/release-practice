@@ -10,6 +10,8 @@ on:
         description: "Version to deploy"
         required: true
         default: "v0.1.0"
+  release:
+    types: [published]
 
 jobs:
   check-files:
