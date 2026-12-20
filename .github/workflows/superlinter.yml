@@ -1,6 +1,11 @@
 name: Super-Linter
 
-on: push
+on:
+  push:
+  workflow_dispatch:
+      inputs:
+        version:
+          description: "Check Lint"
 
 jobs:
   super-lint:
