@@ -29,6 +29,20 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: pytest
+      - name: Use the secrets
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          PROD_API_KEY: ${{ secrets.PROD_API_KEY }}
+          RELEASE_CHANNEL: ${{ vars.RELEASE_CHANNEL }}
+        run: |
+          echo "Token is: $DEPLOY_TOKEN"
+          echo "Token length: ${#DEPLOY_TOKEN} characters"
+          echo "Announcing in $RELEASE_CHANNEL"
+          if [ -z "$PROD_API_KEY" ]; then
+            echo "PROD_API_KEY is missing"
+            exit 1
+          fi
+          echo "Production key found"
 
   deploy:
     needs: test
