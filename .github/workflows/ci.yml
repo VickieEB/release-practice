@@ -38,3 +38,17 @@ jobs:
     steps:
       - run: echo "Pretend deploy of ${{ inputs.version || github.ref_name }}"
       - run: echo "Smoke test passed"
+      - name: Use the secrets
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          PROD_API_KEY: ${{ secrets.PROD_API_KEY }}
+          RELEASE_CHANNEL: ${{ vars.RELEASE_CHANNEL }}
+        run: |
+          echo "Token is: $DEPLOY_TOKEN"
+          echo "Token length: ${#DEPLOY_TOKEN} characters"
+          echo "Announcing in $RELEASE_CHANNEL"
+          if [ -z "$PROD_API_KEY" ]; then
+            echo "PROD_API_KEY is missing"
+            exit 1
+          fi
+          echo "Production key found"
