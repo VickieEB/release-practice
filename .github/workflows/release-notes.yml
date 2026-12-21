@@ -1,0 +1,27 @@
+name: Draft release notes
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_tag:
+        description: "Previous release, for example v0.1.0"
+        required: true
+      to_tag:
+        description: "New release, for example v0.2.0"
+        required: true
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Draft the notes
+        env:
+          FROM_TAG: ${{ inputs.from_tag }}
+          TO_TAG: ${{ inputs.to_tag }}
+        run: python scripts/release_notes.py "$FROM_TAG" "$TO_TAG" >> "$GITHUB_STEP_SUMMARY"
