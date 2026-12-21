@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -30,9 +30,24 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest
 
+  release-branch-check:
+    needs: test
+    if: startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Code on ${{ github.ref_name }} passed the tests and can become a release candidate"
+
+  deploy-staging:
+    needs: test
+    if: github.event_name == 'release' && github.event.release.prerelease
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "Deploying release candidate ${{ github.ref_name }} to staging for QA"
+  
   deploy:
     needs: test
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'release'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && !github.event.release.prerelease)
     runs-on: ubuntu-latest
     environment: production
     steps:
