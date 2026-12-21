@@ -17,7 +17,7 @@ def main():
     for title in commits_between(old_tag, new_tag):
         if title.startswith("feat"):
             groups["Features"].append(title)
-        elif title.startswith("fix"):
+        elif title.startswith("Fix"):
             groups["Fixes"].append(title)
         else:
             groups["Other"].append(title)
